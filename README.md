@@ -40,7 +40,7 @@ npm run dev
 Дополнительные команды:
 
 ```bash
-npm run build     # production-сборка в dist + копия index.html в 404.html для GitHub Pages
+npm run build     # production-сборка в dist + статические index.html для маршрутов и 404.html для GitHub Pages
 npm run preview   # локальный просмотр production-сборки
 npm run deploy    # публикация dist в ветку gh-pages (GitHub Pages)
 npm run lint      # проверка кода oxlint
@@ -89,7 +89,7 @@ kr5-react-shop/
 │   ├── favicon.svg            # иконка сайта
 │   └── images/                # изображения товаров и главной страницы (WebP)
 ├── scripts/
-│   └── copy-404.js            # создаёт dist/404.html и dist/.nojekyll для GitHub Pages
+│   └── copy-404.js            # готовит index.html для маршрутов, 404.html и .nojekyll для GitHub Pages
 ├── src/
 │   ├── api/
 │   │   └── productsApi.js     # getProducts(), getProductById()
