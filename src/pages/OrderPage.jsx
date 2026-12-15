@@ -131,105 +131,88 @@ export function OrderPage() {
   }
 
   const errorCount = Object.values(errors).filter(Boolean).length
-
-  if (successOrder) {
-    return (
-      <div className="container page">
-        <div className="page-header">
-          <div>
-            <span className="eyebrow">Заявка</span>
-            <h1>Заявка отправлена</h1>
-          </div>
-        </div>
-
-        <div className="success-card" role="status">
-          <h2>Заявка успешно подготовлена</h2>
-          <p>
-            Данные проверены и готовы к отправке на сервер (имитация отправки). Номер
-            заявки: <strong>{successOrder.number}</strong>.
-          </p>
-          <ul className="success-details">
-            <li>
-              <span>Дата</span>
-              <span>{successOrder.createdAt}</span>
-            </li>
-            <li>
-              <span>Имя</span>
-              <span>{successOrder.name}</span>
-            </li>
-            <li>
-              <span>E-mail</span>
-              <span>{successOrder.email}</span>
-            </li>
-            <li>
-              <span>Телефон</span>
-              <span>{successOrder.phone}</span>
-            </li>
-            <li>
-              <span>Товар или тема</span>
-              <span>{successOrder.productTitle}</span>
-            </li>
-            <li>
-              <span>Комментарий</span>
-              <span>{successOrder.comment}</span>
-            </li>
-          </ul>
-          <div className="state-actions">
-            <button type="button" className="button button-primary" onClick={handleNewOrder}>
-              Оформить ещё одну заявку
-            </button>
-            <Link to="/catalog" className="button button-ghost">
-              Вернуться в каталог
-            </Link>
-          </div>
-        </div>
-      </div>
-    )
-  }
+  const backLink =
+    values.productId && values.productId !== 'other' ? `/catalog/${values.productId}` : '/catalog'
 
   return (
-    <div className="container page">
-      <div className="page-header">
-        <div>
-          <span className="eyebrow">Форма заявки</span>
-          <h1>Оформление заявки</h1>
-          <p>
-            Оставьте контакты, выберите товар или тему обращения и напишите комментарий.
-            Черновик формы сохраняется в браузере автоматически.
-          </p>
-        </div>
-        <Link
-          to={values.productId && values.productId !== 'other' ? `/catalog/${values.productId}` : '/catalog'}
-          className="button button-ghost"
-        >
-          ← Вернуться в каталог
+    <>
+      <nav className="breadcrumbs" aria-label="Хлебные крошки">
+        <Link className="breadcrumbs__link" to="/">
+          Главная
         </Link>
-      </div>
+        <span className="breadcrumbs__separator"> / </span>
+        <span className="breadcrumbs__current">Страница заказа</span>
+      </nav>
 
-      <div className="order-layout">
-        <section className="form-card" aria-label="Форма заявки">
-          <h2>Данные заявителя</h2>
-          <p className="form-card-subtitle">
-            Поля со звёздочкой обязательны. Ошибки выводятся под соответствующими полями.
-          </p>
+      <section className="section">
+        <h1>Оформление заявки</h1>
 
-          {errorCount > 0 && (
-            <div className="form-summary-error" role="alert">
-              Проверьте форму: найдено ошибок — {errorCount}.
-            </div>
-          )}
+        <p className="form-note">
+          Учебная форма: данные проверяются только в браузере и никуда не отправляются.
+          Черновик сохраняется в браузере автоматически. Обязательные поля отмечены
+          звёздочкой.
+        </p>
 
-          {error && (
-            <div className="form-summary-error" role="alert">
-              Не удалось загрузить список товаров: {error}{' '}
-              <button type="button" className="button button-ghost button-small" onClick={reload}>
-                Повторить
+        {successOrder ? (
+          <div className="success-message" role="status">
+            <h2>Заявка успешно подготовлена</h2>
+            <p>
+              Данные проверены и готовы к отправке на сервер (имитация отправки). Номер
+              заявки: <strong>{successOrder.number}</strong>.
+            </p>
+            <ul className="success-details">
+              <li>
+                <span>Дата</span>
+                <span>{successOrder.createdAt}</span>
+              </li>
+              <li>
+                <span>Имя</span>
+                <span>{successOrder.name}</span>
+              </li>
+              <li>
+                <span>E-mail</span>
+                <span>{successOrder.email}</span>
+              </li>
+              <li>
+                <span>Телефон</span>
+                <span>{successOrder.phone}</span>
+              </li>
+              <li>
+                <span>Товар или тема</span>
+                <span>{successOrder.productTitle}</span>
+              </li>
+              <li>
+                <span>Комментарий</span>
+                <span>{successOrder.comment}</span>
+              </li>
+            </ul>
+            <div className="state-actions">
+              <button type="button" className="button button--primary" onClick={handleNewOrder}>
+                Оформить ещё одну заявку
               </button>
+              <Link to="/catalog" className="button button--secondary">
+                Вернуться в каталог
+              </Link>
             </div>
-          )}
+          </div>
+        ) : (
+          <>
+            {errorCount > 0 && (
+              <p className="field-error" role="alert">
+                Проверьте форму: найдено ошибок — {errorCount}.
+              </p>
+            )}
 
-          <form onSubmit={handleSubmit} noValidate>
-            <div className="form-grid">
+            {error && (
+              <p className="field-error" role="alert">
+                Не удалось загрузить список товаров: {error}{' '}
+                <button type="button" className="button button--secondary" onClick={reload}>
+                  Повторить
+                </button>
+              </p>
+            )}
+
+            <form className="order-form" onSubmit={handleSubmit} noValidate>
               <FormField
                 id="order-name"
                 name="name"
@@ -239,7 +222,7 @@ export function OrderPage() {
                 onChange={handleChange('name')}
                 onBlur={handleBlur('name')}
                 error={errors.name || ''}
-                placeholder="Например, Евгений"
+                placeholder="Введите ваше имя"
                 autoComplete="name"
               />
 
@@ -253,7 +236,7 @@ export function OrderPage() {
                 onChange={handleChange('email')}
                 onBlur={handleBlur('email')}
                 error={errors.email || ''}
-                placeholder="name@example.com"
+                placeholder="example@mail.ru"
                 autoComplete="email"
               />
 
@@ -283,7 +266,9 @@ export function OrderPage() {
                 onBlur={handleBlur('productId')}
                 error={errors.productId || ''}
               >
-                <option value="">{loading ? 'Загрузка товаров…' : 'Выберите товар или тему'}</option>
+                <option value="">
+                  {loading ? 'Загрузка товаров…' : 'Выберите товар или тему'}
+                </option>
                 {products.map((product) => (
                   <option key={product.id} value={String(product.id)}>
                     {product.title}
@@ -304,12 +289,12 @@ export function OrderPage() {
                 onBlur={handleBlur('comment')}
                 error={errors.comment || ''}
                 hint={`Опишите заказ или вопрос. Введено символов: ${values.comment.length} из 500.`}
-                placeholder="Например: нужны тапочки 42 размера, доставка в Москву"
+                placeholder="Укажите дополнительную информацию"
                 maxLength={500}
               />
 
-              <div className="form-field form-field-full">
-                <label className="checkbox-field" htmlFor="order-consent">
+              <div className="order-form__field order-form__field--checkbox">
+                <label>
                   <input
                     id="order-consent"
                     name="consent"
@@ -320,43 +305,27 @@ export function OrderPage() {
                     aria-invalid={Boolean(errors.consent)}
                     aria-describedby={errors.consent ? 'order-consent-error' : undefined}
                   />
-                  <span>
-                    Я согласен на обработку персональных данных
-                    <span className="required-mark" aria-hidden="true"> *</span>
-                  </span>
+                  Я согласен на обработку персональных данных (обязательно)
                 </label>
                 {errors.consent && (
-                  <p className="field-error" id="order-consent-error" role="alert">
+                  <span className="field-error" id="order-consent-error" role="alert">
                     {errors.consent}
-                  </p>
+                  </span>
                 )}
               </div>
-            </div>
 
-            <div className="form-actions">
-              <button type="submit" className="button button-primary" disabled={submitting}>
-                {submitting ? 'Отправляем…' : 'Отправить заявку'}
-              </button>
-              <p className="form-note">
-                Данные не отправляются на сервер: выполняется имитация отправки.
-              </p>
-            </div>
-          </form>
-        </section>
-
-        <aside className="order-side-card">
-          <h2>Как обрабатывается заявка</h2>
-          <ul>
-            <li>Форма проверяет обязательные поля, e-mail и телефон.</li>
-            <li>Черновик сохраняется в localStorage и очищается после отправки.</li>
-            <li>Товар можно выбрать заранее на странице товара.</li>
-            <li>После проверки показывается подтверждение с номером заявки.</li>
-          </ul>
-          <p>
-            Промокоды <code>MERCH10</code> и <code>MERCH20</code> применяются в корзине.
-          </p>
-        </aside>
-      </div>
-    </div>
+              <div className="order-form__actions">
+                <button type="submit" className="button button--primary" disabled={submitting}>
+                  {submitting ? 'Отправляем…' : 'Отправить заявку'}
+                </button>
+                <Link to={backLink} className="button button--secondary">
+                  ← Вернуться в каталог
+                </Link>
+              </div>
+            </form>
+          </>
+        )}
+      </section>
+    </>
   )
 }

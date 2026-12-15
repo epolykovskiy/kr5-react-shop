@@ -5,7 +5,7 @@ import { useFavorites } from '../context/FavoritesContext'
 import { useTheme } from '../context/ThemeContext'
 
 function navLinkClass({ isActive }) {
-  return isActive ? 'nav-link is-active' : 'nav-link'
+  return isActive ? 'site-nav__link site-nav__link--active' : 'site-nav__link'
 }
 
 export function Header() {
@@ -18,62 +18,62 @@ export function Header() {
 
   return (
     <header className="site-header">
-      <div className="container header-inner">
-        <Link to="/" className="logo" aria-label="Мерч 1С — на главную" onClick={closeMenu}>
-          <span className="logo-badge">1С</span>
-          <span className="logo-text">
-            Мерч 1С
-            <small>фирменный магазин</small>
-          </span>
+      <div className="site-header__inner">
+        <Link className="site-header__logo" to="/" onClick={closeMenu}>
+          ShopProject
         </Link>
-
+        <button
+          className="button button--secondary site-header__theme"
+          type="button"
+          onClick={toggleTheme}
+          aria-pressed={theme === 'dark'}
+        >
+          {theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
+        </button>
+        <button
+          className="button button--secondary menu-toggle"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMenuOpen((value) => !value)}
+        >
+          {menuOpen ? 'Закрыть меню' : 'Меню'}
+        </button>
         <nav
-          id="main-nav"
-          className={menuOpen ? 'main-nav is-open' : 'main-nav'}
+          id="main-navigation"
+          className={menuOpen ? 'site-nav is-open' : 'site-nav'}
           aria-label="Основная навигация"
         >
-          <NavLink to="/" end className={navLinkClass} onClick={closeMenu}>
-            Главная
-          </NavLink>
-          <NavLink to="/catalog" className={navLinkClass} onClick={closeMenu}>
-            Каталог
-          </NavLink>
-          <NavLink to="/favorites" className={navLinkClass} onClick={closeMenu}>
-            Избранное
-            {favoriteCount > 0 && <span className="nav-badge">{favoriteCount}</span>}
-          </NavLink>
-          <NavLink to="/order" className={navLinkClass} onClick={closeMenu}>
-            Заявка
-          </NavLink>
-          <NavLink to="/cart" className={navLinkClass} onClick={closeMenu}>
-            Корзина
-            {cartCount > 0 && (
-              <span className="nav-badge nav-badge-accent">{cartCount}</span>
-            )}
-          </NavLink>
+          <ul className="site-nav__list">
+            <li className="site-nav__item">
+              <NavLink to="/" end className={navLinkClass} onClick={closeMenu}>
+                Главная
+              </NavLink>
+            </li>
+            <li className="site-nav__item">
+              <NavLink to="/catalog" className={navLinkClass} onClick={closeMenu}>
+                Каталог
+              </NavLink>
+            </li>
+            <li className="site-nav__item">
+              <NavLink to="/favorites" className={navLinkClass} onClick={closeMenu}>
+                Избранное
+                {favoriteCount > 0 && <span className="cart-badge">{favoriteCount}</span>}
+              </NavLink>
+            </li>
+            <li className="site-nav__item">
+              <NavLink to="/cart" className={navLinkClass} onClick={closeMenu}>
+                Корзина
+                {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+              </NavLink>
+            </li>
+            <li className="site-nav__item">
+              <NavLink to="/order" className={navLinkClass} onClick={closeMenu}>
+                Сделать заказ
+              </NavLink>
+            </li>
+          </ul>
         </nav>
-
-        <div className="header-actions">
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
-            title={theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
-          >
-            <span aria-hidden="true">{theme === 'dark' ? '☀️' : '🌙'}</span>
-          </button>
-          <button
-            type="button"
-            className="menu-toggle"
-            onClick={() => setMenuOpen((value) => !value)}
-            aria-expanded={menuOpen}
-            aria-controls="main-nav"
-          >
-            <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span>
-            <span className="visually-hidden">Меню</span>
-          </button>
-        </div>
       </div>
     </header>
   )

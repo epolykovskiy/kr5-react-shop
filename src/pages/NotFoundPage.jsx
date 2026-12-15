@@ -4,23 +4,22 @@ export function NotFoundPage() {
   const location = useLocation()
 
   return (
-    <div className="container page">
-      <div className="state-panel not-found">
-        <span className="state-code">404</span>
+    <section className="section">
+      <div className="catalog-empty">
         <h1>Страница не найдена</h1>
         <p>
           Маршрут <code>{location.pathname}</code> не существует. Возможно, ссылка
           устарела или в адресе допущена опечатка.
         </p>
         <div className="state-actions">
-          <Link to="/" className="button button-primary">
+          <Link to="/" className="button button--primary">
             На главную
           </Link>
-          <Link to="/catalog" className="button button-ghost">
+          <Link to="/catalog" className="button button--secondary">
             В каталог
           </Link>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

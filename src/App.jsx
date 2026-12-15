@@ -14,10 +14,13 @@ import './App.css'
 
 function App() {
   return (
-    <div className="app-shell">
+    <>
+      <a className="skip-link" href="#main-content">
+        К содержимому
+      </a>
       <ScrollToTop />
       <Header />
-      <main className="site-main">
+      <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/catalog" element={<CatalogPage />} />
@@ -30,7 +33,7 @@ function App() {
         </Routes>
       </main>
       <Footer />
-    </div>
+    </>
   )
 }
 

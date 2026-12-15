@@ -11,8 +11,11 @@ export function FormField({
   ...controlProps
 }) {
   const controlClassName = [
-    as === 'select' ? 'form-select' : as === 'textarea' ? 'form-textarea' : 'form-input',
-    error ? 'is-invalid' : '',
+    as === 'select'
+      ? 'order-form__select'
+      : as === 'textarea'
+        ? 'order-form__textarea'
+        : 'order-form__input',
     className,
   ]
     .filter(Boolean)
@@ -30,16 +33,15 @@ export function FormField({
     ...controlProps,
   }
 
+  const fieldClassName = fullWidth
+    ? 'order-form__field order-form__field--wide'
+    : 'order-form__field'
+
   return (
-    <div className={fullWidth ? 'form-field form-field-full' : 'form-field'}>
-      <label className="form-label" htmlFor={id}>
+    <div className={fieldClassName}>
+      <label className="order-form__label" htmlFor={id}>
         {label}
-        {required && (
-          <span className="required-mark" aria-hidden="true">
-            {' '}
-            *
-          </span>
-        )}
+        {required && ' *'}
       </label>
 
       {as === 'select' ? (
@@ -51,14 +53,12 @@ export function FormField({
       )}
 
       {hint && (
-        <p className="form-hint" id={`${id}-hint`}>
-          {hint}
-        </p>
+        <small id={`${id}-hint`}>{hint}</small>
       )}
       {error && (
-        <p className="field-error" id={`${id}-error`} role="alert">
+        <span className="field-error" id={`${id}-error`} role="alert">
           {error}
-        </p>
+        </span>
       )}
     </div>
   )
