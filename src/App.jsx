@@ -1,5 +1,29 @@
+import { Route, Routes } from 'react-router-dom'
+import { Footer } from './components/Footer'
+import { Header } from './components/Header'
+import { ScrollToTop } from './components/ScrollToTop'
+import { CatalogPage } from './pages/CatalogPage'
+import { CategoryPage } from './pages/CategoryPage'
+import { HomePage } from './pages/HomePage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import './App.css'
+
 function App() {
-  return <h1>Мерч 1С</h1>
+  return (
+    <div className="app-shell">
+      <ScrollToTop />
+      <Header />
+      <main className="site-main">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/catalog" element={<CatalogPage />} />
+          <Route path="/category/:categoryId" element={<CategoryPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  )
 }
 
 export default App
