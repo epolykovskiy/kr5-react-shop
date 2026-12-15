@@ -1416,6 +1416,10 @@
   color: var(--text);
 }
 
+.success-card .state-actions {
+  justify-content: flex-start;
+}
+
 .success-details {
   display: grid;
   gap: 8px;
