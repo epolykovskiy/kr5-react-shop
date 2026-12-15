@@ -6,6 +6,7 @@ import { CatalogPage } from './pages/CatalogPage'
 import { CategoryPage } from './pages/CategoryPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { ProductPage } from './pages/ProductPage'
 import './App.css'
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/catalog" element={<CatalogPage />} />
           <Route path="/category/:categoryId" element={<CategoryPage />} />
+          <Route path="/catalog/:productId" element={<ProductPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
