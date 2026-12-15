@@ -12,35 +12,40 @@ export function FavoritesPage() {
     favoriteCount > 0 ? 'Отмеченные товары не найдены' : 'В избранном пока ничего нет'
 
   return (
-    <div className="container page">
-      <div className="page-header">
-        <div>
-          <span className="eyebrow">Избранное</span>
-          <h1>Избранные товары</h1>
-          <p>
-            Товары, которые вы отметили сердечком. Список сохраняется в браузере и
-            доступен после перезагрузки страницы.
-          </p>
-        </div>
-        {favoriteCount > 0 && (
-          <button type="button" className="button button-ghost" onClick={clearFavorites}>
-            Очистить избранное
-          </button>
-        )}
-      </div>
-
-      <ProductList
-        products={favoriteProducts}
-        loading={loading}
-        error={error}
-        onRetry={reload}
-        emptyTitle={emptyTitle}
-        emptyText="Нажимайте на сердечко в карточке товара или на странице товара, чтобы добавлять товары в избранное."
-      >
-        <Link to="/catalog" className="button button-primary">
-          Перейти в каталог
+    <>
+      <nav className="breadcrumbs" aria-label="Хлебные крошки">
+        <Link className="breadcrumbs__link" to="/">
+          Главная
         </Link>
-      </ProductList>
-    </div>
+        <span className="breadcrumbs__separator"> / </span>
+        <span className="breadcrumbs__current">Избранное</span>
+      </nav>
+
+      <section className="section">
+        <h1>Избранные товары</h1>
+        <p>Товары, которые вы отметили сердечком. Список сохраняется в браузере.</p>
+
+        {favoriteCount > 0 && (
+          <p>
+            <button type="button" className="button button--secondary" onClick={clearFavorites}>
+              Очистить избранное
+            </button>
+          </p>
+        )}
+
+        <ProductList
+          products={favoriteProducts}
+          loading={loading}
+          error={error}
+          onRetry={reload}
+          emptyTitle={emptyTitle}
+          emptyText="Нажимайте на сердечко в карточке товара или на странице товара, чтобы добавлять товары в избранное."
+        >
+          <Link to="/catalog" className="button button--primary">
+            Перейти в каталог
+          </Link>
+        </ProductList>
+      </section>
+    </>
   )
 }

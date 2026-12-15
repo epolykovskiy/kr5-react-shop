@@ -7,18 +7,22 @@ export function Pagination({ page, totalPages, onChange }) {
     <nav className="pagination" aria-label="Страницы каталога">
       <button
         type="button"
-        className="button button-ghost button-small"
+        className="button button--secondary"
         onClick={() => onChange(page - 1)}
         disabled={page <= 1}
       >
         ← Назад
       </button>
-      <div className="pagination-pages">
+      <div className="pagination__pages">
         {pages.map((pageNumber) => (
           <button
             key={pageNumber}
             type="button"
-            className={pageNumber === page ? 'pagination-page is-active' : 'pagination-page'}
+            className={
+              pageNumber === page
+                ? 'button button--primary'
+                : 'button button--secondary'
+            }
             onClick={() => onChange(pageNumber)}
             aria-current={pageNumber === page ? 'page' : undefined}
           >
@@ -28,7 +32,7 @@ export function Pagination({ page, totalPages, onChange }) {
       </div>
       <button
         type="button"
-        className="button button-ghost button-small"
+        className="button button--secondary"
         onClick={() => onChange(page + 1)}
         disabled={page >= totalPages}
       >

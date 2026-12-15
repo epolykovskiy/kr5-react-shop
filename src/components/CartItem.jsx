@@ -3,65 +3,55 @@ import { formatPrice, getCategoryTitle, resolveAssetUrl } from '../utils/product
 
 export function CartItem({ item, onIncrease, onDecrease, onRemove }) {
   return (
-    <article className="cart-item">
-      <Link
-        to={`/catalog/${item.id}`}
-        className="cart-item-image"
-        aria-label={`Открыть товар ${item.title}`}
-      >
-        <img src={resolveAssetUrl(item.image)} alt={item.alt || item.title} loading="lazy" />
+    <li className="cart-item">
+      <Link to={`/catalog/${item.id}`} aria-label={`Открыть товар ${item.title}`}>
+        <img
+          className="cart-item__image"
+          src={resolveAssetUrl(item.image)}
+          alt={item.alt || item.title}
+        />
       </Link>
 
-      <div className="cart-item-info">
-        <span className="product-category">{getCategoryTitle(item.category)}</span>
-        <h3 className="cart-item-title">
+      <div className="cart-item__info">
+        <h3 className="cart-item__title">
           <Link to={`/catalog/${item.id}`}>{item.title}</Link>
         </h3>
-        <p className="cart-item-meta">
-          {formatPrice(item.price)} за шт. · {item.isAvailable ? 'В наличии' : 'Нет в наличии'}
+        <p className="cart-item__line-price">
+          {formatPrice(item.price)} × {item.quantity} = {formatPrice(item.lineTotal)}
         </p>
-        <div className="cart-item-controls">
-          <div className="quantity-control">
-            <button
-              type="button"
-              className="quantity-button"
-              onClick={onDecrease}
-              disabled={item.quantity <= 1}
-              aria-label={`Уменьшить количество ${item.title}`}
-            >
-              −
-            </button>
-            <span className="quantity-value" aria-label={`Количество: ${item.quantity}`}>
-              {item.quantity}
-            </span>
-            <button
-              type="button"
-              className="quantity-button"
-              onClick={onIncrease}
-              disabled={item.quantity >= 99}
-              aria-label={`Увеличить количество ${item.title}`}
-            >
-              +
-            </button>
-          </div>
-          <button
-            type="button"
-            className="button button-danger button-small"
-            onClick={onRemove}
-          >
-            Удалить
-          </button>
-        </div>
+        <p className="cart-item__line-price">
+          {getCategoryTitle(item.category)} · {item.isAvailable ? 'В наличии' : 'Нет в наличии'}
+        </p>
       </div>
 
-      <div className="cart-item-price">
-        <strong>{formatPrice(item.lineTotal)}</strong>
-        {item.quantity > 1 && (
-          <small>
-            {item.quantity} × {formatPrice(item.price)}
-          </small>
-        )}
+      <div className="cart-item__quantity">
+        <button
+          type="button"
+          className="button button--secondary"
+          onClick={onDecrease}
+          disabled={item.quantity <= 1}
+          aria-label={`Уменьшить количество: ${item.title}`}
+        >
+          −
+        </button>
+        <span className="cart-item__quantity-value">{item.quantity}</span>
+        <button
+          type="button"
+          className="button button--secondary"
+          onClick={onIncrease}
+          disabled={item.quantity >= 99}
+          aria-label={`Увеличить количество: ${item.title}`}
+        >
+          +
+        </button>
+        <button
+          type="button"
+          className="button button--secondary"
+          onClick={onRemove}
+        >
+          Удалить
+        </button>
       </div>
-    </article>
+    </li>
   )
 }

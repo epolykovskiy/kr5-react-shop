@@ -13,7 +13,7 @@ export function ProductList({
 }) {
   if (loading) {
     return (
-      <div className="product-grid" aria-busy="true" aria-label="Загрузка товаров">
+      <div className="products-grid" aria-busy="true" aria-label="Загрузка товаров">
         {Array.from({ length: skeletonCount }, (_, index) => (
           <SkeletonCard key={index} />
         ))}
@@ -24,10 +24,9 @@ export function ProductList({
   if (error) {
     return (
       <div className="state-panel state-error" role="alert">
-        <h3>Не удалось загрузить товары</h3>
-        <p>{error}</p>
+        <p>Не удалось загрузить товары: {error}</p>
         {onRetry && (
-          <button type="button" className="button button-primary" onClick={onRetry}>
+          <button type="button" className="button button--secondary" onClick={onRetry}>
             Повторить загрузку
           </button>
         )}
@@ -37,8 +36,8 @@ export function ProductList({
 
   if (!products.length) {
     return (
-      <div className="state-panel">
-        <h3>{emptyTitle}</h3>
+      <div className="catalog-empty">
+        <p>{emptyTitle}.</p>
         <p>{emptyText}</p>
         {children}
       </div>
@@ -46,7 +45,7 @@ export function ProductList({
   }
 
   return (
-    <div className="product-grid">
+    <div className="products-grid">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

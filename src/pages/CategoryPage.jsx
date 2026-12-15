@@ -16,57 +16,59 @@ export function CategoryPage() {
 
   if (!category) {
     return (
-      <div className="container page">
+      <section className="section">
         <div className="state-panel">
-          <span className="state-code">404</span>
-          <h3>Категория не найдена</h3>
+          <h1>Категория не найдена</h1>
           <p>Проверьте адрес страницы или вернитесь в общий каталог товаров.</p>
-          <Link to="/catalog" className="button button-primary">
-            Перейти в каталог
-          </Link>
+          <div className="state-actions">
+            <Link to="/catalog" className="button button--primary">
+              Перейти в каталог
+            </Link>
+          </div>
         </div>
-      </div>
+      </section>
     )
   }
 
   return (
-    <div className="container page">
-      <div className="breadcrumbs">
-        <Link to="/">Главная</Link>
-        <span>/</span>
-        <Link to="/catalog">Каталог</Link>
-        <span>/</span>
-        <span>{category.title}</span>
-      </div>
+    <>
+      <nav className="breadcrumbs" aria-label="Хлебные крошки">
+        <Link className="breadcrumbs__link" to="/">
+          Главная
+        </Link>
+        <span className="breadcrumbs__separator"> / </span>
+        <Link className="breadcrumbs__link" to="/catalog">
+          Каталог
+        </Link>
+        <span className="breadcrumbs__separator"> / </span>
+        <span className="breadcrumbs__current">{category.title}</span>
+      </nav>
 
-      <div className="page-header">
-        <div>
-          <span className="eyebrow">
-            <span aria-hidden="true">{category.icon}</span> Категория
-          </span>
-          <h1>{category.title}</h1>
-          <p>{category.description}</p>
-        </div>
+      <section className="section">
+        <h1>{category.title}</h1>
+        <p>{category.description}</p>
         <Link
           to={`/catalog?category=${category.id}`}
-          className="button button-ghost"
+          className="button button--secondary"
         >
           Открыть в каталоге с фильтрами
         </Link>
-      </div>
+      </section>
 
-      <ProductList
-        products={categoryProducts}
-        loading={loading}
-        error={error}
-        onRetry={reload}
-        emptyTitle="В категории пока нет товаров"
-        emptyText="Загляните позже или посмотрите другие категории."
-      >
-        <Link to="/catalog" className="button button-primary">
-          Весь каталог
-        </Link>
-      </ProductList>
-    </div>
+      <section className="section">
+        <ProductList
+          products={categoryProducts}
+          loading={loading}
+          error={error}
+          onRetry={reload}
+          emptyTitle="В категории пока нет товаров"
+          emptyText="Загляните позже или посмотрите другие категории."
+        >
+          <Link to="/catalog" className="button button--primary">
+            Весь каталог
+          </Link>
+        </ProductList>
+      </section>
+    </>
   )
 }

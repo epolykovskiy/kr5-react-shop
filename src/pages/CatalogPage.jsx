@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { CatalogControls } from '../components/CatalogControls'
 import { Pagination } from '../components/Pagination'
 import { ProductList } from '../components/ProductList'
@@ -57,61 +57,66 @@ export function CatalogPage() {
   )
 
   return (
-    <div className="container page">
-      <div className="page-header">
-        <div>
-          <span className="eyebrow">Каталог</span>
-          <h1>Товары магазина</h1>
-          <p>Найдите нужный мерч по названию, выберите категорию и отсортируйте список.</p>
-        </div>
-      </div>
+    <>
+      <nav className="breadcrumbs" aria-label="Хлебные крошки">
+        <Link className="breadcrumbs__link" to="/">
+          Главная
+        </Link>
+        <span className="breadcrumbs__separator"> / </span>
+        <span className="breadcrumbs__current">Каталог</span>
+      </nav>
 
-      <CatalogControls
-        search={search}
-        category={category}
-        sort={sort}
-        inStockOnly={inStockOnly}
-        onSearchChange={(value) => setParam('search', value, '')}
-        onCategoryChange={(value) => setParam('category', value, 'all')}
-        onSortChange={(value) => setParam('sort', value, 'default')}
-        onInStockChange={(checked) => setParam('stock', checked ? '1' : '0', '0')}
-        onReset={resetFilters}
-        hasActiveFilters={hasActiveFilters}
-      />
+      <section className="section">
+        <h1>Каталог товаров</h1>
+      </section>
 
-      {!loading && !error && (
-        <div className="catalog-summary">
-          <span>Найдено товаров: {sortedProducts.length}</span>
-          {sortedProducts.length > 0 && (
-            <span>
-              Страница {pagination.currentPage} из {pagination.totalPages}
-            </span>
-          )}
-        </div>
-      )}
-
-      <ProductList
-        products={pagination.items}
-        loading={loading}
-        error={error}
-        onRetry={reload}
-        emptyTitle="Ничего не найдено"
-        emptyText="По выбранным условиям товаров нет. Измените поисковый запрос или сбросьте фильтры."
-      >
-        {hasActiveFilters && (
-          <button type="button" className="button button-primary" onClick={resetFilters}>
-            Сбросить фильтры
-          </button>
-        )}
-      </ProductList>
-
-      {!loading && !error && (
-        <Pagination
-          page={pagination.currentPage}
-          totalPages={pagination.totalPages}
-          onChange={(nextPage) => setParam('page', String(nextPage), '1')}
+      <section className="catalog-layout">
+        <CatalogControls
+          search={search}
+          category={category}
+          sort={sort}
+          inStockOnly={inStockOnly}
+          onSearchChange={(value) => setParam('search', value, '')}
+          onCategoryChange={(value) => setParam('category', value, 'all')}
+          onSortChange={(value) => setParam('sort', value, 'default')}
+          onInStockChange={(checked) => setParam('stock', checked ? '1' : '0', '0')}
+          onReset={resetFilters}
+          hasActiveFilters={hasActiveFilters}
         />
-      )}
-    </div>
+
+        <section className="catalog-products">
+          <h2>Список товаров</h2>
+          {!loading && !error && (
+            <p role="status">
+              Найдено товаров: {sortedProducts.length}. Страница {pagination.currentPage} из{' '}
+              {pagination.totalPages}
+            </p>
+          )}
+
+          <ProductList
+            products={pagination.items}
+            loading={loading}
+            error={error}
+            onRetry={reload}
+            emptyTitle="Ничего не найдено"
+            emptyText="Попробуйте изменить запрос или сбросить фильтры."
+          >
+            {hasActiveFilters && (
+              <button type="button" className="button button--secondary" onClick={resetFilters}>
+                Сбросить фильтры
+              </button>
+            )}
+          </ProductList>
+
+          {!loading && !error && (
+            <Pagination
+              page={pagination.currentPage}
+              totalPages={pagination.totalPages}
+              onChange={(nextPage) => setParam('page', String(nextPage), '1')}
+            />
+          )}
+        </section>
+      </section>
+    </>
   )
 }

@@ -7,109 +7,73 @@ import { resolveAssetUrl } from '../utils/productUtils'
 export function HomePage() {
   const { products, loading, error, reload } = useProducts()
 
-  const featured = products.filter((product) => product.badge).slice(0, 4)
-  const featuredProducts = featured.length > 0 ? featured : products.slice(0, 4)
+  const featured = products.filter((product) => product.isAvailable && product.badge).slice(0, 6)
+  const featuredProducts = featured.length > 0 ? featured : products.slice(0, 6)
 
   return (
-    <div className="home-page">
-      <div className="container">
-        <section className="hero">
-          <div className="hero-content">
-            <span className="eyebrow">Фирменный мерч 1С</span>
-            <h1>Уютные вещи и аксессуары с логотипом 1С</h1>
-            <p className="hero-text">
-              Учебный интернет-магазин: выбирайте товары по категориям, добавляйте
-              в избранное и корзину, применяйте промокоды и оформляйте заявку.
-            </p>
-            <div className="hero-actions">
-              <Link to="/catalog" className="button button-primary">
-                Перейти в каталог
-              </Link>
-              <Link to="/order" className="button button-ghost">
-                Оформить заявку
-              </Link>
-            </div>
-            <div className="hero-promo">
-              <span>Промокоды:</span>
-              <code>MERCH10</code>
-              <code>MERCH20</code>
-            </div>
-          </div>
-          <div className="hero-media">
-            <img src={resolveAssetUrl('images/main.webp')} alt="Фирменный мерч 1С" />
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="section-header">
-            <div>
-              <span className="eyebrow">Категории</span>
-              <h2 className="section-title">Выберите категорию товаров</h2>
-            </div>
-            <Link to="/catalog" className="section-link">
-              Весь каталог →
-            </Link>
-          </div>
-          <div className="category-grid">
-            {categories.map((category) => (
-              <Link
-                key={category.id}
-                to={`/category/${category.id}`}
-                className="category-card"
-              >
-                <span className="category-icon" aria-hidden="true">
-                  {category.icon}
-                </span>
-                <h3>{category.title}</h3>
-                <p>{category.description}</p>
-                <span className="category-link">Смотреть товары →</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="section-header">
-            <div>
-              <span className="eyebrow">Подборка</span>
-              <h2 className="section-title">Популярные товары</h2>
-            </div>
-            <Link to="/catalog" className="section-link">
-              Открыть каталог →
-            </Link>
-          </div>
-          <ProductList
-            products={featuredProducts}
-            loading={loading}
-            error={error}
-            onRetry={reload}
-            skeletonCount={4}
-            emptyTitle="Товары скоро появятся"
-            emptyText="Каталог пока пуст. Попробуйте обновить страницу позже."
+    <>
+      <section className="hero">
+        <picture className="hero__visual" aria-hidden="true">
+          <source media="(min-width: 1024px)" srcSet={resolveAssetUrl('images/main.webp')} />
+          <img
+            src={resolveAssetUrl('images/main-640.webp')}
+            srcSet={`${resolveAssetUrl('images/main-320.webp')} 320w, ${resolveAssetUrl('images/main-640.webp')} 640w`}
+            sizes="100vw"
+            width="780"
+            height="420"
+            alt=""
+            role="presentation"
+            fetchPriority="high"
           />
-        </section>
+        </picture>
+        <h1>Мерч 1С для каждого дня</h1>
+        <p>
+          Тёплые тапочки, яркие сабо, носки, футболки и аксессуары с любимым логотипом.
+          Выбирайте мерч в каталоге, добавляйте в корзину и пробуйте оформить учебную
+          заявку.
+        </p>
+        <Link className="button button--primary" to="/catalog">
+          Перейти к товарам
+        </Link>
+      </section>
 
-        <section className="section">
-          <div className="promo-banner">
-            <div>
-              <span className="eyebrow">Выгодная покупка</span>
-              <h2>Скидка 10% или 20% на весь заказ</h2>
-              <p>
-                Добавьте товары в корзину и примените промокод <code>MERCH10</code>{' '}
-                или <code>MERCH20</code>. Скидка пересчитается автоматически.
-              </p>
-            </div>
-            <div className="promo-banner-actions">
-              <Link to="/catalog" className="button button-primary">
-                Собрать заказ
-              </Link>
-              <Link to="/cart" className="button button-ghost">
-                Открыть корзину
-              </Link>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
+      <section className="section" id="advantages">
+        <h2>Почему ShopProject</h2>
+        <ul className="advantages-list">
+          <li>Десять товаров с узнаваемым логотипом 1С;</li>
+          <li>Поиск, фильтры и сортировка в каталоге;</li>
+          <li>Корзина с промокодами и быстрая учебная заявка;</li>
+          <li>Избранное, тёмная тема и адаптивная вёрстка</li>
+        </ul>
+      </section>
+
+      <section className="section">
+        <h2>Категории</h2>
+        <div className="category-links">
+          {categories.map((category) => (
+            <Link
+              key={category.id}
+              className="button button--secondary"
+              to={`/category/${category.id}`}
+            >
+              {category.title}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="popular">
+        <h2>Популярные товары</h2>
+        <ProductList
+          products={featuredProducts}
+          loading={loading}
+          error={error}
+          onRetry={reload}
+          skeletonCount={3}
+          emptyTitle="Товары скоро появятся"
+          emptyText="Каталог пока пуст. Попробуйте обновить страницу позже."
+        />
+      </section>
+    </>
   )
 }
