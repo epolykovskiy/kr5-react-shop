@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 
+const CURRENT_YEAR = new Date().getFullYear()
+
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -30,7 +32,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} Мерч 1С</span>
+        <span>© {CURRENT_YEAR} Мерч 1С</span>
         <span>Учебный проект</span>
       </div>
     </footer>
